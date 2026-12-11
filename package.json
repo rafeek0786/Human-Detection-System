@@ -1,0 +1,7 @@
+{
+  "name": "human-detection-browser-checks",
+  "private": true,
+  "description": "Optional browser regression tooling; the application itself runs in Python.",
+  "scripts": {"check:browser": "node scripts/browser_check.cjs"},
+  "devDependencies": {"playwright": "^1.56.0"}
+}

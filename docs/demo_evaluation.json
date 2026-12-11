@@ -1,0 +1,102 @@
+{
+  "evaluation": "Actual native detector on generated non-human geometry; not human detection accuracy",
+  "model": {
+    "model": "OpenCV default HOG + linear SVM pedestrian detector",
+    "opencv_version": "4.14.0",
+    "weights_sha256": "cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c",
+    "score_semantics": "Native SVM decision score, not calibrated confidence probability",
+    "min_score": 0.3,
+    "max_width": 640
+  },
+  "frames": 6,
+  "detections_by_frame": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "wall_seconds": 0.5826223000040045,
+  "inference_fps": 10.36235783716563,
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-11T14:52:57.796229+00:00",
+      "source": "synthetic_geometry",
+      "frame_index": 0,
+      "source_time_seconds": null,
+      "people_in_frame": 0,
+      "processing_seconds": 0.09869769999932032,
+      "processing_fps": 10.131948363608133,
+      "maximum_svm_score": null,
+      "score_threshold": 0.3,
+      "max_width": 640,
+      "model_weights_sha256": "cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c"
+    },
+    {
+      "observed_at_utc": "2026-12-11T14:52:57.887657+00:00",
+      "source": "synthetic_geometry",
+      "frame_index": 1,
+      "source_time_seconds": null,
+      "people_in_frame": 0,
+      "processing_seconds": 0.09774520000064513,
+      "processing_fps": 10.230681404236728,
+      "maximum_svm_score": null,
+      "score_threshold": 0.3,
+      "max_width": 640,
+      "model_weights_sha256": "cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c"
+    },
+    {
+      "observed_at_utc": "2026-12-11T14:52:57.988551+00:00",
+      "source": "synthetic_geometry",
+      "frame_index": 2,
+      "source_time_seconds": null,
+      "people_in_frame": 0,
+      "processing_seconds": 0.0964557999977842,
+      "processing_fps": 10.36744291191377,
+      "maximum_svm_score": null,
+      "score_threshold": 0.3,
+      "max_width": 640,
+      "model_weights_sha256": "cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c"
+    },
+    {
+      "observed_at_utc": "2026-12-11T14:52:58.085742+00:00",
+      "source": "synthetic_geometry",
+      "frame_index": 3,
+      "source_time_seconds": null,
+      "people_in_frame": 0,
+      "processing_seconds": 0.09205010000005132,
+      "processing_fps": 10.863649251868738,
+      "maximum_svm_score": null,
+      "score_threshold": 0.3,
+      "max_width": 640,
+      "model_weights_sha256": "cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c"
+    },
+    {
+      "observed_at_utc": "2026-12-11T14:52:58.181050+00:00",
+      "source": "synthetic_geometry",
+      "frame_index": 4,
+      "source_time_seconds": null,
+      "people_in_frame": 0,
+      "processing_seconds": 0.09439779999956954,
+      "processing_fps": 10.593467220682685,
+      "maximum_svm_score": null,
+      "score_threshold": 0.3,
+      "max_width": 640,
+      "model_weights_sha256": "cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c"
+    },
+    {
+      "observed_at_utc": "2026-12-11T14:52:58.281005+00:00",
+      "source": "synthetic_geometry",
+      "frame_index": 5,
+      "source_time_seconds": null,
+      "people_in_frame": 0,
+      "processing_seconds": 0.09967219999816734,
+      "processing_fps": 10.03288780641329,
+      "maximum_svm_score": null,
+      "score_threshold": 0.3,
+      "max_width": 640,
+      "model_weights_sha256": "cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c"
+    }
+  ]
+}
