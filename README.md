@@ -1,10 +1,17 @@
 # Human Detection System · Vision Desk
 
-**Local CPU pedestrian detection, frame-level counts and processing evidence.** Python, OpenCV, Pandas and Streamlit. No paid API, GPU, identity recognition or cloud video service.
+![Original carbon and orange branding; not an application screenshot or detection](docs/banner.svg)
+
+[![Functional checks](https://github.com/rafeek0786/Human-Detection-System/actions/workflows/tests.yml/badge.svg)](https://github.com/rafeek0786/Human-Detection-System/actions/workflows/tests.yml)
+![React](https://img.shields.io/badge/React-19-F97316?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-27272A?logo=typescript&logoColor=white)
+[![MIT](https://img.shields.io/badge/License-MIT-F97316)](LICENSE)
+
+**Local CPU pedestrian detection, frame-level counts and processing evidence.** A custom React/TypeScript industrial interface, local FastAPI adapter and preserved Python/OpenCV HOG engine. Legacy Streamlit remains available. No paid API, GPU, identity recognition or cloud video service.
 
 > Rebuilt portfolio edition. Uses OpenCV’s actual pretrained HOG/linear SVM pedestrian detector. The synthetic geometry demo contains no people and is not claimed as human-detection accuracy. Physical webcam and positive-person validation remain separate checks.
 
-![Actual detector interface on labelled synthetic negatives](docs/screenshots/detection-desktop.png)
+![Actual detector interface on labelled synthetic negatives](docs/screenshots/premium-detection-desktop.png)
 
 ## Features
 
@@ -18,14 +25,22 @@
 
 ## Windows setup
 
-Python3.11+, terminal in this source folder:
+**Python 3.11 and Node.js 22.12+ with npm**, terminal in this source folder:
 
 ```powershell
 py -3.11 scripts/install.py --dev
-& "$env:USERPROFILE/Documents/PortfolioRebuild-Private/envs/Human-Detection-System/Scripts/python.exe" -m streamlit run app.py --server.address 127.0.0.1 --server.port 8504
+& "$env:USERPROFILE/Documents/PortfolioRebuild-Private/envs/Human-Detection-System/Scripts/python.exe" scripts/start.py
 ```
 
-Separate environment/private uploaded-video temporary copies stay outside OneDrive/GitHub. Override the private location before setup and each run if needed: `$env:PORTFOLIO_PRIVATE_ROOT = Join-Path $env:LOCALAPPDATA 'PortfolioRebuild-Private'`. Strict private ACL validation precedes video temporary storage; unexpected grants/cloud locations fail closed. Do not bypass it. The installer uses tested dependency constraints in `requirements-lock.txt`. Stop **Ctrl+C**. No background service or LAN listener is installed.
+Open **http://127.0.0.1:8604**. Setup builds the custom interface; Python serves the production UI/API together on loopback with trusted proxy headers disabled. Separate environment/private uploaded-video temporary copies stay outside OneDrive/GitHub. Override the private location before setup and each run if needed: `$env:PORTFOLIO_PRIVATE_ROOT = Join-Path $env:LOCALAPPDATA 'PortfolioRebuild-Private'`. Strict private ACL validation precedes video temporary storage; unexpected grants/cloud locations fail closed. Do not bypass it. The installer uses tested dependency constraints in `requirements-lock.txt`. Stop **Ctrl+C**. No background service or LAN listener is installed.
+
+## Grounded operation
+
+Idle panels do not invent detections, processing rates or camera availability. Starting the generated geometry test runs the actual detector; shapes are not people, and the result is not a human-accuracy benchmark. Private images/video/webcam require explicit processing consent. The monitor shows actual annotated output, frame-level observations and native model metadata. Stop/pause status must reflect the worker/capture lifecycle, not decorative animation.
+
+The original HOG weights, score semantics, capture limits, CPU-thread configuration and private-storage guard remain unchanged. Scores are native SVM margins, never calibrated percentages. A bounded partial clip does not establish counts for its unprocessed duration. Session history has explicit retention limits and contains observations, not identities.
+
+Legacy UI: `python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8504`. Do not run duplicate applications against the same camera.
 
 ## Workflow and input limits
 
@@ -46,6 +61,7 @@ SVM decision margin is **not a calibrated confidence probability**. Default mini
 
 ```powershell
 python -m pytest -q
+python -m pip check
 python scripts/evaluate_demo.py --output docs/demo_evaluation.json
 ```
 
@@ -54,3 +70,32 @@ Use the environment's Python. Direct isolated dependency install: `python -m pip
 [Actual results and limitations](docs/VERIFICATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Workflow](docs/WORKFLOW.md) · [Data card](docs/DATA_CARD.md) · [Interview preparation](docs/INTERVIEW_PREP.md) · [Notices](THIRD_PARTY_NOTICES.md)
 
 MIT for original source. No proprietary dataset or separate model-weight file is bundled; OpenCV/dependencies retain their licenses.
+
+
+## Interface development
+
+Use the separate environment's Python, then:
+
+```powershell
+cd frontend
+npm ci
+npm test
+npm run typecheck
+npm run build
+cd ..
+python scripts/start.py
+```
+
+Node is required for setup/building, not for serving an already built interface. The real CI badge links actual hosted checks; local tests, browser checks and physical hardware checks are reported separately in verification. No clean private-storage bootstrap or camera pass is implied by a source commit.
+
+```text
+frontend/              custom Carbon/Orange command interface and tests
+detection/api.py       loopback sessions, bounded jobs, previews and reports
+detection/engine.py    preserved CPU HOG/SVM, annotation and capture
+detection/storage.py   unchanged private-folder/ACL guard
+detection/reporting.py preserved actual observation exports
+app.py                 retained legacy Streamlit interface
+scripts/               setup, loopback startup and verification
+tests/                 native/legacy/API regressions with isolated fixtures
+docs/                  source/score interpretation, actual evidence and workflow
+```

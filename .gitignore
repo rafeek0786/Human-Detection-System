@@ -29,3 +29,24 @@ node_modules/
 test-results/
 playwright-report/
 
+
+frontend/dist/
+*.tsbuildinfo
+*.csv
+*.xlsx
+*.wav
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+*.gif
+!docs/screenshots/*.png
+!docs/screenshots/*.jpg
+!docs/screenshots/*.gif

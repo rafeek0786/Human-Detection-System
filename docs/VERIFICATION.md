@@ -1,3 +1,31 @@
+# Premium interface verification — 12 December 2026
+
+The new VECTOR VISION interface uses the preserved native HOG engine through a loopback-only FastAPI adapter. Legacy verification follows below.
+
+- Complete backend suite: **21 passed in 12.37 seconds**. One upstream Starlette/httpx deprecation warning; no failed or skipped tests. Includes actual generated-image/video decoding and native HOG, authorization/CSRF/consent boundaries, ownership, busy-worker exclusion, bounded history, exports, capture cleanup and pause timing.
+- Frontend: **7 passed in 5.74 seconds**. TypeScript checks passed; production build passed in **3.60 seconds** (254.12 kB JavaScript, 80.05 kB gzip).
+- Real production browser audit passed: initial unavailable metrics; actual six-frame generated-geometry inference; model hash, measured processing rates and annotated preview; monitor sizing; filtered session history; CSV/JSON events and authenticated response contents; source/consent controls; model limitations; dialog Escape and skip focus; 390×844 and 720×450 reflow; no page errors. Five genuine screenshots below. No camera or uploaded private media was accessed.
+- The browser observed zero detections on generated non-human shapes. Actual model coefficient hash: `cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c`. No person-accuracy claim.
+- Seven interface tests use explicit mocks; actual inference is verified separately by Python and browser checks. The controlled-clock pause test establishes exclusion of paused time, not physical performance.
+- Static sRGB contrast samples (normal text threshold 4.5:1): body 15.68:1, secondary 7.3:1, orange 6.68:1, button 6.71:1. This is a sampled contrast check, not a complete accessibility certification. Desktop and narrow captures were visually inspected.
+- Original engine, storage guard, native reporting and legacy application remain byte-identical to the previous release. No model retraining, thresholds or permission changes.
+
+## Actual premium screenshots
+
+- [Idle desktop](screenshots/premium-idle-desktop.png)
+- [Actual generated-negative inference](screenshots/premium-detection-desktop.png)
+- [Session history](screenshots/premium-history-desktop.png)
+- [Model details](screenshots/premium-model-desktop.png)
+- [Narrow screen](screenshots/premium-detection-mobile.png)
+
+## Limitations
+
+Physical webcam, representative positive-person accuracy, actual private video-storage processing and native operating-system Save As interaction remain unverified. Browser download events and actual CSV/JSON bytes were checked. Driver stalls and codecs remain hardware dependent. Sessions/history/previews are bounded RAM state, not durable surveillance storage. No clean-machine installation or universal FPS claim. Date filters use UTC calendar dates; displayed observation timestamps use browser-local formatting.
+
+The initial browser harness used a link-role selector on an intentionally disabled export anchor without an href. The selector was corrected to assert the disabled control; application behavior and assertions were preserved.
+
+---
+
 # Executed verification
 
 11 December2026. Windows, Python3.11.9, OpenCV4.14.0.94, independent local environment. Exact versions: `requirements-lock.txt`.
