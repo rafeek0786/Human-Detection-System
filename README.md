@@ -15,14 +15,18 @@
 
 ## Quick Start — Windows
 
-> **Machine-specific:** These commands use Mohammed Rafeek’s existing Windows project folder and private Python environment. Other users should follow the general installation instructions below.
+> **Machine-specific:** These steps use Mohammed Rafeek’s existing project folder and private Python environment. Other users should follow the general installation instructions below.
 
-```powershell
-Set-Location -LiteralPath "$env:USERPROFILE\OneDrive\Desktop\projects\Human-Detection-System"
-& "$env:USERPROFILE\Documents\PortfolioRebuild-Private\envs\Human-Detection-System\Scripts\python.exe" scripts/start.py
-```
+1. In VS Code, choose **File → Open Folder…** and open **Desktop → projects → Human-Detection-System**.
+2. Choose **Terminal → New Terminal**. Use a **PowerShell** terminal.
+3. Copy this single command, paste it into the terminal, and press **Enter**:
 
-Open **http://127.0.0.1:8604** in your browser. Stop the application with **Ctrl+C** in the same PowerShell terminal. Do not start a duplicate instance on the same port.
+   ```powershell
+   & "$env:USERPROFILE\Documents\PortfolioRebuild-Private\envs\Human-Detection-System\Scripts\python.exe" scripts/start.py
+   ```
+
+4. Open **http://127.0.0.1:8604** in your browser.
+5. To stop the application, click the same terminal and press **Ctrl+C**.
 
 ## Features
 
