@@ -13,6 +13,17 @@
 
 ![Actual detector interface on labelled synthetic negatives](docs/screenshots/premium-detection-desktop.png)
 
+## Quick Start — Windows
+
+> **Machine-specific:** These commands use Mohammed Rafeek’s existing Windows project folder and private Python environment. Other users should follow the general installation instructions below.
+
+```powershell
+Set-Location -LiteralPath "$env:USERPROFILE\OneDrive\Desktop\projects\Human-Detection-System"
+& "$env:USERPROFILE\Documents\PortfolioRebuild-Private\envs\Human-Detection-System\Scripts\python.exe" scripts/start.py
+```
+
+Open **http://127.0.0.1:8604** in your browser. Stop the application with **Ctrl+C** in the same PowerShell terminal. Do not start a duplicate instance on the same port.
+
 ## Features
 
 - Real-time local webcam scans, bounded by time/frame count, with capture cleanup on errors.
