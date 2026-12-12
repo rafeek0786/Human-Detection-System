@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 with socket.socket() as probe:
     try:probe.bind(('127.0.0.1',8604))
     except OSError:raise SystemExit('Port8604 is already in use. Do not start a duplicate server; stop your existing Human Detection System app or choose a separate test time.')
-server=subprocess.Popen([sys.executable,str(ROOT/'scripts/start.py'),'--port','8604'],cwd=ROOT)
+server=subprocess.Popen([sys.executable,str(ROOT/'scripts/start.py'),'--no-browser','--port','8604'],cwd=ROOT)
 try:
     deadline=time.monotonic()+45
     while True:
